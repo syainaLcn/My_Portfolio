@@ -1,0 +1,545 @@
+/* Blossom theme: colors, layout, bottom navbar */
+html{--bg:#f6e3e4;--card:#fbeeee;--text:#2e2024;--soft:#6d555b;--rose:#8c5a66;--edge:#d9b6bb;--arch:url(../assets/images/arch-light.jpg);--girl:url(../assets/images/girl-light.jpg);--rosepic:url(../assets/images/rose-light.jpg)}
+html[data-theme="dark"]{--bg:#1c1417;--card:#281c21;--text:#f4dcdc;--soft:#cfb3b7;--rose:#b57f8b;--edge:#5a3d45;--arch:url(../assets/images/arch-dark.jpg);--girl:url(../assets/images/girl-dark.jpg);--rosepic:url(../assets/images/rose-dark.jpg)}
+html,html[data-theme] body,html[data-theme] body.site{background:var(--bg)!important;color:var(--text)}
+html body{--cream:var(--bg);--paper:var(--card);--ink:var(--text);--muted:var(--soft);--line:var(--edge);--forest:var(--text);--leaf:var(--rose);--gold:var(--rose);--night-bar:var(--card);--night-surface:var(--card);--night-border:var(--edge);--night-text:var(--text);--night-text-soft:var(--soft);--night-accent:var(--rose);--night-accent-ink:#fff;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html body :is(h1,h2,h3,.f-title,.main-names){font-family:'Cormorant Garamond',serif!important;color:var(--text)!important;font-weight:500;letter-spacing:0;text-transform:none}
+html body :is(.p-card,.project-card,.skill-card,.about-container>div[class*="-card"]){background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:16px!important;box-shadow:0 8px 22px #5a2c3a1f!important}
+html body :is(.btn-cta,.btn-fill,.btn-small,.btn-otl){background:var(--rose)!important;color:#fff!important;border:1px solid var(--rose)!important;border-radius:99px!important}
+html body .btn-ghost{background:transparent!important;color:var(--text)!important}
+html body :is(.about-hero,.demo-reel-section,.f-proj,.home-poem,.projects,.about-details,.main-footer){background:transparent!important}
+
+/* bottom navbar */
+html body :is(.navbar,.navbar.scrolled,.bl-tabs){position:fixed!important;inset:auto 10px calc(10px + env(safe-area-inset-bottom)) 10px!important;width:auto!important;max-width:520px;margin:0 auto!important;height:58px!important;padding:0 6px!important;display:flex!important;justify-content:center;align-items:center;background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:99px!important;box-shadow:0 8px 24px #1c0c1240!important;backdrop-filter:none!important;transform:none!important;z-index:4000!important}
+.navbar::before,.navbar::after{display:none!important}
+html body :is(.navbar .nav-links,.bl-tabs){display:flex!important;justify-content:space-around;gap:4px}
+html body .navbar .nav-links{width:100%;margin:0!important}
+html body :is(.nav-links,.bl-tabs) a{font:600 13px system-ui,sans-serif!important;letter-spacing:0!important;color:var(--soft)!important;padding:8px 6px!important;text-decoration:none}
+html body :is(.nav-links,.bl-tabs) a.active{color:var(--rose)!important;border-bottom:2px solid var(--rose)}
+.nav-links a::after{display:none!important}
+html body .navbar .logo{position:fixed!important;top:12px;left:16px;margin:0!important}
+.navbar .nav-logo-img{display:none!important}
+.navbar .logo a{font:600 34px 'Cormorant Garamond',serif;color:var(--text);text-decoration:none;letter-spacing:-5px}
+.navbar .logo a::after{content:"SL ✦"}
+html body .navbar .theme-toggle{position:fixed!important;top:14px!important;right:16px!important;background:var(--card)}
+html body .navbar .cmdk-btn{position:fixed!important;top:14px!important;right:62px!important}
+html body .to-top{bottom:84px}
+
+/* home + about */
+html body .about-hero{position:relative;padding-top:76px!important;overflow:hidden}
+.bl-arch,.bl-girl{width:min(300px,76vw);margin:0 auto;border:1px solid var(--rose);border-radius:999px 999px 8px 8px;background-size:cover;background-position:center}
+.bl-arch{aspect-ratio:129/154;background-image:var(--arch)}
+.bl-girl{aspect-ratio:108/204;width:min(260px,64vw);background-image:var(--girl)}
+.main-names small{display:block;font-size:.7em}
+.welcome{max-width:32ch;line-height:1.7}
+.sub-headlines{font:italic 500 1.2rem 'Cormorant Garamond',serif!important}
+.bl-sign{font:italic 500 2rem 'Cormorant Garamond',serif;text-align:center;color:var(--rose)}
+.about-hero::after{content:"";position:absolute;right:0;bottom:0;width:120px;height:260px;background:var(--rosepic) center/cover;pointer-events:none;opacity:.8;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+@media(max-width:700px){html body .about-hero{display:flex!important;flex-direction:column;text-align:center}.welcome{margin-inline:auto}.about-hero>div:last-child{order:-1}}
+
+/* v2: mockup positions + decorations */
+html[data-theme] body,html[data-theme] body.site{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='700' fill='%23a96f7c'%3E%3Cpath d='M40 120q2 12 12 14q-10 2-12 14q-2-12-12-14q10-2 12-14M340 330q2 9 9 11q-7 2-9 11q-2-9-9-11q7-2 9-11M70 520q1 7 7 8q-6 1-7 8q-1-7-7-8q6-1 7-8M250 50q1 7 7 8q-6 1-7 8q-1-7-7-8q6-1 7-8'/%3E%3Cpath fill='none' stroke='%23a96f7c' opacity='.35' d='M0 230C100 150 220 300 390 170M0 610C130 540 250 690 390 590'/%3E%3C/svg%3E") top center repeat,var(--bg)!important}
+body::before,body::after{content:""!important;position:fixed!important;z-index:1!important;pointer-events:none;background:center/contain no-repeat!important;opacity:.9!important;inset:auto!important}
+html body::before{right:0!important;bottom:70px!important;width:110px;height:320px;background-image:url(../assets/images/fr-light.png)!important}
+html body::after{left:0!important;bottom:70px!important;width:120px;height:160px;background-image:url(../assets/images/fl-light.png)!important}
+html[data-theme="dark"] body::before{background-image:url(../assets/images/fr-dark.png)!important}
+html[data-theme="dark"] body::after{background-image:url(../assets/images/fl-dark.png)!important}
+.about-hero::after{display:none}
+img.bl-arch,img.bl-girl{object-fit:cover;object-position:top;display:block;height:auto;padding:0}
+img.bl-arch{aspect-ratio:3/5}
+.bl-scroll{text-align:center;color:var(--soft);font-size:.85rem}
+.bl-sub{text-align:center;font:italic 500 1.2rem 'Cormorant Garamond',serif}
+html body .bl-proj{text-align:left;padding:12px!important;width:min(360px,90vw)}
+.bl-proj img{width:100%;border-radius:12px}
+@media(max-width:700px){
+/* home: window top right, name overlaps lower left */
+html body div.about-hero{display:block!important;text-align:left;padding:84px 22px 20px!important}
+html body div.about-hero>.hero-visual{display:block;margin:0 0 -70px auto!important;width:64%}
+div.about-hero img.bl-arch{width:100%}
+div.about-hero .hero-texts{position:relative;z-index:2;text-align:left!important}
+html body div.about-hero .main-names{font-size:2.5rem!important;text-shadow:0 0 12px var(--bg),0 0 6px var(--bg)}
+div.about-hero .welcome{margin:16px 0;max-width:26ch}
+div.about-hero :is(.social-links,.hero-actions){justify-content:flex-start!important}
+/* about: centered title, window left, text right */
+html body section.about-hero{display:grid!important;grid-template-columns:44% 1fr;gap:6px 14px;padding:84px 18px 20px!important;text-align:left}
+section.about-hero .hero-texts{display:contents}
+section.about-hero .main-names{grid-area:1/1/2/3;text-align:center;margin:0}
+section.about-hero .greeting{grid-area:2/1/3/3;text-align:center;font:italic 500 1.2rem 'Cormorant Garamond',serif}
+section.about-hero .sub-headlines{display:none}
+section.about-hero .descriptions{grid-area:3/2;font-size:.82rem!important;text-align:left!important;margin:0}
+section.about-hero>.hero-visuals{grid-area:3/1;display:contents}
+section.about-hero img.bl-girl{grid-area:3/1;width:100%;aspect-ratio:1/2}
+section.about-hero .bl-sign{grid-area:4/1/5/3}
+}
+
+/* v3: fixes from phone screenshots */
+html body::before,html[data-theme="dark"] body::before,html body::after,html[data-theme="dark"] body::after{z-index:-1!important;width:130px!important;height:178px!important;bottom:70px!important;background-image:url(../assets/images/bloom-light.svg)!important}
+html[data-theme="dark"] body::before,html[data-theme="dark"] body::after{background-image:url(../assets/images/bloom-dark.svg)!important}
+html body::after{transform:scaleX(-1);width:105px!important;height:144px!important}
+body{isolation:isolate}
+html body .cmdk-btn,.eyebrow-lbl,*:has(>.role-pre){display:none!important}
+html body :is(.main-names,.main-names small,.f-title,h2){font-style:normal!important}
+@media(max-width:700px){
+html body div.about-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+html body div.about-hero>.hero-visual{order:-1!important;align-self:flex-end;margin:0 -6px -60px 0!important;width:62%!important;transform:none!important}
+html body div.about-hero>.hero-texts{order:0;align-items:flex-start!important}
+html body div.about-hero .hero-texts>*{text-align:left!important;margin-left:0!important;margin-right:0!important}
+html body div.about-hero .explore{display:inline-block;align-self:flex-start}
+}
+
+/* v4: original flowers */
+html body::before{width:118px!important;height:323px!important;right:0!important;background-image:url(../assets/images/fr-light.png)!important}
+html body::after{width:105px!important;height:170px!important;transform:none!important;background-image:url(../assets/images/fl-light.png)!important}
+html[data-theme="dark"] body::before{background-image:url(../assets/images/fr-dark.png)!important}
+html[data-theme="dark"] body::after{background-image:url(../assets/images/fl-dark.png)!important}
+
+/* v5: Shaina's own transparent assets */
+html body::before,html body::after,html[data-theme="dark"] body::before,html[data-theme="dark"] body::after{background-image:url(../assets/images/b-cl.png)!important;width:min(165px,42vw)!important;height:100px!important;bottom:68px!important;background-position:bottom!important}
+html body::after{left:0!important;right:auto!important;transform:none!important}
+html body::before{right:0!important;left:auto!important;transform:scaleX(-1)!important}
+html body img.bl-arch{aspect-ratio:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;object-fit:contain}
+.navbar .logo a{display:block;width:64px;height:56px;background:url(../assets/images/b-sl.png) left center/contain no-repeat;font-size:0!important}
+.navbar .logo a::after{content:none!important}
+html[data-theme="dark"] .navbar .logo a{filter:brightness(2.4) saturate(.7)}
+@media(max-width:700px){html body div.about-hero>.hero-visual{width:76%!important;margin-bottom:-40px!important}}
+
+/* v6: whole flowers only, full logo, smaller window */
+html body::before,html body::after{content:none!important;display:none!important}
+html body .main-footer{border:0!important;box-shadow:none!important;padding-bottom:42vw!important;background:url(../assets/images/b-garland.png) center bottom/min(100%,620px) auto no-repeat!important}
+@media(min-width:620px){html body .main-footer{padding-bottom:210px!important}}
+html body section.about-hero{padding-bottom:20px!important}
+.main-footer .brand-logo{content:url(../assets/images/b-sl.png);filter:none!important;width:90px!important;height:auto!important}
+html[data-theme="dark"] .main-footer .brand-logo{filter:brightness(2.4) saturate(.7)!important}
+html body .navbar .logo,html body .navbar.scrolled .logo{height:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;padding:0!important}
+html body .navbar .logo a{height:56px!important;max-height:none!important;overflow:visible!important}
+@media(max-width:700px){
+html body div.about-hero{padding-top:68px!important}
+html body div.about-hero>.hero-visual{width:auto!important;margin:0 0 -48px auto!important}
+html body div.about-hero img.bl-arch{width:auto!important;height:min(44vh,330px)!important;max-width:72vw}
+}
+
+/* v7: Shaina's individual flower PNGs, whole and in-flow */
+html body .main-footer{position:relative!important;background:none!important;padding-bottom:calc(min(48vw,300px)*.72 + 8px)!important}
+html body .main-footer::before,html body .main-footer::after{content:""!important;display:block!important;position:absolute!important;inset:auto 0 0 auto!important;width:min(48vw,300px)!important;height:calc(min(48vw,300px)*.72)!important;background:url(../assets/images/f-corner.png) bottom right/contain no-repeat!important;opacity:1!important;pointer-events:none;transform:none!important;animation:none!important}
+html body .main-footer::before{right:auto!important;left:0!important;transform:scaleX(-1)!important}
+.bl-sign::after{content:"";display:block;width:min(64vw,280px);aspect-ratio:900/868;margin:12px auto 0;background:url(../assets/images/f-bunch.png) center/contain no-repeat}
+
+/* v8: Explore + CV side by side; flowers under hero like the template */
+.bl-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+html body .bl-actions .btn-cta{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:12px 18px!important;letter-spacing:.02em!important;white-space:nowrap}
+.bl-scroll{position:relative;min-height:150px;padding-top:70px;margin:0}
+.bl-scroll::before,.bl-scroll::after{content:"";position:absolute;bottom:0;width:min(34vw,220px);height:150px;background:url(../assets/images/f-corner.png) bottom right/contain no-repeat;pointer-events:none}
+.bl-scroll::after{right:0}
+.bl-scroll::before{left:0;transform:scaleX(-1)}
+
+/* v9: icon navbar, clean footer, background flowers */
+html body :is(.navbar,.navbar.scrolled,.bl-tabs){height:52px!important;max-width:420px;inset:auto 14px calc(8px + env(safe-area-inset-bottom)) 14px!important;padding:0 4px!important;border-radius:26px!important}
+html body :is(.nav-links,.bl-tabs) a{display:flex!important;flex:1;flex-direction:column;align-items:center;gap:2px;font:500 10px system-ui,sans-serif!important;text-transform:none!important;padding:5px 0 3px!important;border-bottom:2px solid transparent}
+html body :is(.nav-links,.bl-tabs) a.active{border-bottom-color:var(--rose)!important}
+html body :is(.nav-links,.bl-tabs) a::before{content:""!important;display:block!important;position:static!important;width:18px!important;height:18px!important;background:currentColor!important;opacity:1!important;transform:none!important;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+html body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+html body .to-top{bottom:72px}
+html :is(.nav-links,.bl-tabs) a:nth-child(1){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203%202%2012h3v9h5v-6h4v6h5v-9h3z%27/%3E%3C/svg%3E")}
+html :is(.nav-links,.bl-tabs) a:nth-child(2){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%277%27%20r%3D%274.5%27/%3E%3Cpath%20d%3D%27M3%2021c0-5%204-8%209-8s9%203%209%208z%27/%3E%3C/svg%3E")}
+html :is(.nav-links,.bl-tabs) a:nth-child(3){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.4%27%20d%3D%27M7%207l-5%205%205%205M17%207l5%205-5%205M14%204l-4%2016%27/%3E%3C/svg%3E")}
+html :is(.nav-links,.bl-tabs) a:nth-child(4){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%205h7l2%203h9v12H3z%27/%3E%3C/svg%3E")}
+html :is(.nav-links,.bl-tabs) a:nth-child(5){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M20%203C11%203%206%209%206%2016l-3%205%201.500%201%203-4c8%200%2012-6%2012.500-15z%27/%3E%3C/svg%3E")}
+html body .main-footer{padding:24px 16px!important}
+html body .main-footer::before,html body .main-footer::after,.bl-sign::after,.bl-scroll::before,.bl-scroll::after{content:none!important;display:none!important}
+.main-footer .brand-logo{width:48px!important}
+.bl-scroll{min-height:0;padding-top:10px}
+html body section.about-hero{position:relative;isolation:isolate;overflow:hidden}
+html body section.about-hero::after{content:""!important;display:block!important;position:absolute!important;z-index:-1;inset:auto -20px 0 auto!important;width:46%!important;height:230px!important;background:url(../assets/images/f-branch.png) bottom right/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;opacity:.55!important}
+@media(max-width:700px){
+html body div.about-hero{position:relative;padding:92px 22px 16px!important;overflow:hidden}
+html body div.about-hero>div.hero-visual{position:absolute!important;z-index:0;top:84px;right:8px;width:39%!important;margin:0!important}
+html body div.about-hero div.hero-visual img.bl-arch{width:100%!important;height:auto!important;max-width:100%}
+html body div.about-hero::after{content:""!important;display:block!important;position:absolute!important;z-index:0;inset:215px -22px auto auto!important;width:36%!important;height:190px!important;background:url(../assets/images/f-branch.png) top right/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;opacity:.9!important}
+html body div.about-hero>.hero-texts{position:relative;z-index:1}
+html body div.about-hero .main-names{font-size:7.9vw!important;white-space:nowrap;line-height:1.15}
+div.about-hero .sub-headlines{font-size:.68rem!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+div.about-hero .sub-headlines::after{content:"──────── ✦";display:block;color:var(--rose);margin-top:6px}
+html body div.about-hero .welcome{max-width:58%;font:italic 500 1.05rem/1.4 'Cormorant Garamond',serif}
+}
+
+/* v10: smaller flowers, shorter About photo, slim footer */
+html body section.about-hero::after{width:27%!important;height:125px!important;inset:auto -8px 0 auto!important}
+@media(max-width:700px){
+html body div.about-hero::after{width:21%!important;height:105px!important;inset:250px -8px auto auto!important}
+html body section.about-hero img.bl-girl{aspect-ratio:3/4!important;height:auto!important;align-self:start;object-position:center 40%}
+}
+html body .main-footer{padding:10px 12px!important;min-height:0!important}
+html body .main-footer .footer-container{gap:4px!important;padding:0!important;margin:0 auto!important;min-height:0!important}
+html body .main-footer :is(.footer-left,.footer-right,.footer-info,.socials,h4,p){margin:0!important;padding:0!important}
+html body .main-footer .brand-logo{width:30px!important}
+html body .main-footer h4{font-size:.55rem!important;margin-bottom:5px!important}
+html body .main-footer .socials{gap:14px!important;justify-content:center;margin-bottom:5px!important}
+html body .main-footer .footer-icon{width:17px!important;height:17px!important}
+html body .main-footer :is(.copyright-text,.legal-text){font-size:.55rem!important;line-height:1.5!important}
+
+/* v11: no footer; poems hero matches the theme */
+html body .main-footer{display:none!important}
+html[data-theme] body.site header.hero{--hero-img:none;position:relative!important;isolation:isolate;overflow:hidden;min-height:0!important;height:auto!important;padding:48px 24px 100px!important;background:radial-gradient(120% 90% at 50% 0%,var(--card),var(--bg))!important;border:0!important;box-shadow:none!important}
+html body.site header.hero::before{content:none!important}
+html body.site header.hero::after{content:""!important;display:block!important;position:absolute!important;inset:auto 0 0 0!important;height:90px!important;z-index:-1;opacity:.9!important;transform:none!important;animation:none!important;-webkit-mask:none!important;mask:none!important;background:url(../assets/images/f-corner.png) right bottom/auto 100% no-repeat!important}
+html body.site header.hero :is(.hero-inner,.cover){background:none!important;border:0!important;box-shadow:none!important;text-align:center;margin:0 auto!important;backdrop-filter:none!important}
+html body.site header.hero :is(.hero-inner,.cover)::before,html body.site header.hero :is(.hero-inner,.cover)::after{content:none!important}
+html body.site header.hero .brand{font:500 2.6rem/1.1 'Cormorant Garamond',serif!important;color:var(--text)!important;-webkit-text-fill-color:var(--text);background:none!important;text-shadow:none!important;letter-spacing:0!important;text-transform:none!important}
+html body.site header.hero .brand::after{content:"✦"!important;display:block;position:static!important;width:auto!important;height:auto!important;background:none!important;font-size:1rem;color:var(--rose);-webkit-text-fill-color:var(--rose);margin:6px 0}
+html body.site header.hero .cover p{font:italic 500 1.05rem/1.55 'Cormorant Garamond',serif!important;color:var(--soft)!important;text-shadow:none!important;max-width:34ch;margin:0 auto!important}
+
+/* v12: poems fixes — slimmer hero, short active tab line, clean sticky header/search, no footer */
+/* active tab: short centered pill instead of a full-width border that spills past the oval */
+html body .bl-tabs a,html body .bl-tabs a.active,html body .nav-links a,html body .nav-links a.active{border-bottom:0!important;position:relative}
+html body :is(.bl-tabs,.nav-links) a.active::after{content:""!important;display:block!important;position:absolute;left:50%;bottom:1px;width:22px;height:2px;margin-left:-11px;border-radius:2px;background:var(--rose)!important}
+
+/* poems: no footer */
+html body.site footer{display:none!important}
+
+/* poems: slimmer hero */
+html[data-theme] body.site header.hero{padding:18px 22px 44px!important}
+html body.site header.hero::after{height:56px!important}
+html body.site header.hero .brand{font-size:2.1rem!important}
+html body.site header.hero .brand::after{margin:2px 0!important;font-size:.85rem}
+html body.site header.hero .cover p{font-size:1rem!important;line-height:1.45!important;max-width:36ch}
+
+/* poems: solid top bar + search that doesn't let text show through */
+html body.site .topbar{background:rgb(29,23,25)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:30}
+html body.site .global-search{top:54px!important;z-index:25;padding:8px 14px 10px!important;background:linear-gradient(180deg,var(--bg) 72%,transparent)!important}
+@media(min-width:601px){html body.site .global-search{top:58px!important}}
+
+/* v13: active tab line — fixed size, centered, ignores the old hover-grow underline */
+html body :is(.bl-tabs,.nav-links) a::after,html body :is(.bl-tabs,.nav-links) a:hover::after,html body :is(.bl-tabs,.nav-links) a:focus::after{content:""!important;display:block!important;position:absolute!important;left:50%!important;right:auto!important;bottom:1px!important;width:22px!important;height:2px!important;margin:0!important;transform:translateX(-50%)!important;transition:opacity .2s!important;border-radius:2px;background:var(--rose)!important;opacity:0}
+html body :is(.bl-tabs,.nav-links) a.active::after{opacity:1}
+html body :is(.bl-tabs,.nav-links) a.active,html body :is(.bl-tabs,.nav-links) a:hover{letter-spacing:0!important}
+
+/* v14: very slim poems hero */
+html[data-theme] body.site header.hero{padding:6px 18px 8px!important}
+html body.site header.hero::after{height:34px!important;opacity:.7!important}
+html body.site header.hero .cover{padding:0!important;max-width:none!important}
+html body.site header.hero .brand{display:block!important;padding:0!important;border:0!important;font-size:1.55rem!important;line-height:1.15!important;margin:0!important}
+html body.site header.hero .brand::after{content:none!important;display:none!important}
+html body.site header.hero .cover p{font-size:.82rem!important;line-height:1.35!important;max-width:44ch!important;margin:2px auto 0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body.site .global-search{padding-top:4px!important}
+html body.site main{padding-top:10px!important}
+
+/* v15: full tagline (no cut-off), tighter spacing, search sits right under hero, no "a new one every day" line */
+html body.site header.hero .cover p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:.8rem!important;line-height:1.4!important;max-width:46ch!important}
+html body.site header.hero{padding-bottom:14px!important}
+html body.site header.hero::after{height:30px!important}
+html body.site .global-search{padding:0 14px 6px!important;background:var(--bg)!important}
+html body.site .search-wrap input{padding:9px 16px 9px 40px!important;font-size:13px!important;box-shadow:none!important}
+html body.site .search-wrap span{top:6px!important}
+html body.site main{padding-top:0!important}
+html body.site .view,html body.site section.view{padding:0!important;margin:0!important}
+html body.site #view-home>h2.section-title:first-child{margin-top:14px!important}
+html body.site #view-home>p.sub:first-of-type{display:none!important}
+html body.site .section-title{margin:12px 0 4px!important}
+html body.site .section-title::after{margin-top:7px!important}
+html body.site .sub{margin:0 0 12px!important}
+html body.site .shuffle-wrap{margin:0 0 10px!important}
+html body.site .section-title.small{margin-top:22px!important}
+
+/* v16: search = icon in the top bar (opens a search row), shuffle = icon only */
+html body.site .search-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;margin:0 0 0 auto;padding:0;border-radius:50%;border:1px solid var(--night-border);background:transparent;color:var(--night-accent);cursor:pointer}
+html body.site .search-toggle+.theme-toggle{margin-left:8px!important}
+html body.site .search-toggle[aria-expanded="true"]{background:rgba(217,178,188,.14);border-color:var(--night-accent)}
+html body.site .topbar .theme-toggle.in-topbar{margin-left:8px!important}
+html body.site .global-search{display:none!important}
+html body.search-open.site .global-search{display:block!important;top:54px!important;padding:8px 14px 8px!important;background:var(--bg)!important}
+html body.site .shuffle-btn{font-size:0!important;letter-spacing:0!important;width:38px;height:38px;padding:0!important;justify-content:center;border-radius:50%!important;border:1px solid var(--night-border)!important;color:var(--night-accent)!important;opacity:1}
+html body.site .shuffle-btn::before{content:"\21BB";font-size:1.2rem;line-height:1}
+html body.site .shuffle-wrap{margin:0 0 8px!important}
+
+/* v17: no "Poem of the Day" heading; shuffle icon sits inside the card's top-right corner */
+html body.site #view-home{position:relative;padding-top:12px!important}
+html body.site .shuffle-wrap{position:relative;height:0;margin:0!important;z-index:3}
+html body.site .shuffle-btn{position:absolute;right:14px;top:14px;width:34px;height:34px}
+html body.site #spotlight{margin-top:0}
+
+/* v18: no Poem of the Day card (JS still needs #spotlight, so it's hidden, not deleted); shuffle hidden with it */
+html body.site #spotlight,html body.site .shuffle-wrap{display:none!important}
+html body.site #view-home>h2.section-title.small{margin-top:14px!important}
+
+/* v19: fancier left-aligned hero, shuffle back beside "Poems for the Day", tighter top-bar icons */
+html body.site .topbar .theme-toggle.in-topbar,html body.site .search-toggle+.theme-toggle{margin-left:0!important}
+html body.site .search-toggle{margin-left:auto!important}
+
+html[data-theme] body.site header.hero{padding:16px 20px 20px!important;background:radial-gradient(90% 120% at 100% 100%,rgba(181,127,139,.28),transparent 60%),radial-gradient(120% 90% at 0 0,var(--card),var(--bg))!important;border-bottom:1px solid var(--edge)!important}
+html body.site header.hero::after{height:96px!important;opacity:.85!important;z-index:0!important;background-position:right bottom!important}
+html body.site header.hero :is(.hero-inner,.cover){text-align:left!important;margin:0!important;position:relative;z-index:1}
+html body.site header.hero .brand::before{content:"A POETRY COLLECTION";display:block;font:600 .6rem/1 'DM Sans',system-ui,sans-serif;letter-spacing:.32em;color:var(--rose);margin-bottom:6px}
+html body.site header.hero .brand{font-size:2.3rem!important;line-height:1.05!important;font-style:italic;font-weight:500!important;background:linear-gradient(95deg,var(--text) 30%,var(--rose))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html body.site header.hero .cover p{margin:8px 0 0!important;max-width:30ch!important;font-size:.9rem!important;line-height:1.45!important;text-align:left!important}
+html body.site header.hero .cover p::after{content:"\2500\2500\2500\2500\2500  \2726";display:block;margin-top:8px;color:var(--rose);font-style:normal;letter-spacing:.1em}
+
+html body.site .picks-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px}
+html body.site .picks-head .section-title{margin:0!important}
+html body.site .picks-head .shuffle-btn{position:absolute;right:2px;top:50%;margin-top:-19px}
+html body.site #view-home>.picks-head{margin-top:14px}
+
+/* v20: calm shuffle icon beside the title; faint stars + lines in the hero; softer flower */
+html body.site .picks-head{justify-content:center;gap:6px}
+html body.site .picks-head .shuffle-btn{position:static!important;margin:0!important;width:30px!important;height:30px!important;border:0!important;background:transparent!important;opacity:.7}
+html body.site .picks-head .shuffle-btn::before{font-size:1.15rem}
+html body.site .picks-head .shuffle-btn:active{transform:rotate(-90deg)}
+
+html[data-theme] body.site header.hero::before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none;opacity:.32;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='260' viewBox='0 0 390 260'%3E%3Cg fill='%23b57f8b'%3E%3Cpath d='M300 30q2 10 10 12q-8 2-10 12q-2-10-10-12q8-2 10-12'/%3E%3Cpath d='M352 92q1.500 7 7 8.500q-5.500 1.500-7 8.500q-1.500-7-7-8.500q5.500-1.500 7-8.500'/%3E%3Cpath d='M214 62q1.500 6 6 7.500q-4.500 1.500-6 7.500q-1.500-6-6-7.500q4.500-1.500 6-7.500'/%3E%3Cpath d='M120 20q1 5 5 6q-4 1-5 6q-1-5-5-6q4-1 5-6'/%3E%3Ccircle cx='260' cy='20' r='1.600'/%3E%3Ccircle cx='372' cy='40' r='1.400'/%3E%3Ccircle cx='170' cy='96' r='1.300'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b57f8b' stroke-width='1'%3E%3Cpath d='M170 0C210 60 260 20 300 80S370 110 390 70' opacity='.7'/%3E%3Cpath d='M230 260C260 200 310 220 340 160S380 130 390 140' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") right top/auto 100% no-repeat}
+html body.site header.hero::after{opacity:.5!important}
+
+/* v21: poem cards + reading modal get some decoration (all faint) */
+/* cards */
+html body.site .card{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(80% 60% at 100% 0%,rgba(181,127,139,.16),transparent 70%),linear-gradient(160deg,var(--card),var(--bg))!important;border:1px solid var(--edge)!important;border-left:3px solid var(--rose)!important}
+html body.site .card::before{content:"\201D";position:absolute;top:-6px;right:14px;z-index:-1;font:italic 600 6rem/1 'Cormorant Garamond',serif;color:var(--rose);opacity:.14;pointer-events:none}
+html body.site .card::after{content:"";position:absolute;right:-6px;bottom:-4px;width:120px;height:86px;z-index:-1;background:url(../assets/images/f-corner.png) right bottom/contain no-repeat;opacity:.2;pointer-events:none}
+html body.site .card .num{display:flex;align-items:center;gap:8px}
+html body.site .card .num::before{content:"\2726";color:var(--rose);font-size:.8em}
+html body.site .card .num::after{content:"";flex:1;height:1px;margin-right:56px;background:linear-gradient(90deg,var(--edge),transparent)}
+html body.site .card .likerow{margin-top:4px}
+
+/* reading modal */
+html body.site dialog#modal{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--rose)!important;background:radial-gradient(90% 50% at 100% 0%,rgba(181,127,139,.2),transparent 70%),radial-gradient(70% 40% at 0 100%,rgba(181,127,139,.12),transparent 70%),linear-gradient(170deg,#2d2226,#1c1417)!important;box-shadow:0 0 0 4px rgba(181,127,139,.12),0 20px 60px rgba(0,0,0,.55)!important}
+html body.site dialog#modal::after{content:"";position:absolute;right:-8px;bottom:62px;width:150px;height:108px;z-index:-1;background:url(../assets/images/f-corner.png) right bottom/contain no-repeat;opacity:.2;pointer-events:none}
+html body.site dialog#modal .modal-head{background:transparent!important;border-bottom:1px solid rgba(181,127,139,.25)!important}
+html body.site dialog#modal .modal-head h2{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:2rem!important;-webkit-text-fill-color:#f4dcdc!important;color:#f4dcdc!important;background:none!important}
+html body.site dialog#modal .modal-head h2::after{content:"\2500\2500\2500\2500  \2726";display:block;margin-top:2px;font:400 .7rem/1 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--rose);-webkit-text-fill-color:var(--rose)}
+html body.site dialog#modal .modal-body{background:transparent!important}
+html body.site dialog#modal .stanza:first-child::first-letter{float:left;font:italic 500 3rem/.8 'Cormorant Garamond',serif;margin:6px 8px 0 0;color:var(--rose)}
+html body.site dialog#modal .byline{border-top:1px solid rgba(181,127,139,.25);padding-top:10px;margin-top:14px}
+html body.site dialog#modal .byline::before{content:"\2726  ";color:var(--rose);font-style:normal}
+html body.site dialog#modal .modal-bar{background:rgba(181,127,139,.08)!important;border-top:1px solid rgba(181,127,139,.25)!important}
+html body.site dialog#modal .close{border:1px solid var(--edge);border-radius:50%;width:38px;height:38px;color:var(--rose)}
+
+/* v22: tighter card spacing */
+html body.site .card{padding:13px 16px 11px!important}
+html body.site .card .preview{margin:6px 0 0!important;line-height:1.5!important;flex:none!important}
+html body.site .card .num{margin-bottom:0}
+html body.site .card-actions{margin-top:10px!important;gap:8px!important}
+html body.site .card-actions .read,html body.site .card .read{padding:7px 14px!important}
+html body.site .card .likerow{margin-top:6px!important}
+html body.site .feature-grid,html body.site .grid{gap:10px!important}
+html body.site .section-title.small{margin-bottom:6px!important}
+
+/* v23: modal = flower only (no drop cap / ornaments); About page: no sign-off, less empty space */
+html body.site dialog#modal .stanza:first-child::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important}
+html body.site dialog#modal .modal-head h2::after,html body.site dialog#modal .byline::before{content:none!important;display:none!important}
+html body.site dialog#modal .byline{border-top:0!important;padding-top:0!important;margin-top:0!important}
+html body.site dialog#modal .modal-head h2{font-style:normal!important}
+
+html body section.about-hero{min-height:0!important;padding-bottom:4px!important;margin-top:0!important}
+html body .about-details{padding:6px 16px 20px!important}
+html body .about-container{grid-gap:14px!important}
+html body hr.ruby-line{margin:0 auto 6px!important}
+
+/* v24: not the same flower everywhere — cards (poems, projects, skills) cycle through flowers, stars and lines */
+html body :is(.card,.project-card,.sk-tile,.sk-panel){position:relative;overflow:hidden;isolation:isolate}
+html body :is(.card,.project-card,.sk-tile,.sk-panel)::after{content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;left:auto!important;top:auto!important;right:-6px!important;bottom:-4px!important;width:var(--dw,120px)!important;height:var(--dh,86px)!important;background:var(--dec) var(--dps,right bottom)/contain no-repeat!important;opacity:var(--dop,.2)!important;transform:none!important}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+1){--dec:url(../assets/images/f-corner.png);--dw:120px;--dh:86px;--dop:.2}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+2){--dec:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' fill='%23b57f8b' stroke='none'%3E%3Cpath transform='translate(100 8) scale(1.1)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(132 38) scale(0.7)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(70 46) scale(0.5)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(118 66) scale(0.4)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(146 10) scale(0.35)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3C/svg%3E");--dw:150px;--dh:84px;--dop:.4}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+3){--dec:url(../assets/images/f-bunch.png);--dw:100px;--dh:96px;--dop:.2}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+4){--dec:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' fill='%23b57f8b' stroke='%23b57f8b' stroke-width='1.4'%3E%3Cpath fill='none' d='M2 70C30 48 52 92 82 64S130 40 158 58'/%3E%3Cpath fill='none' opacity='.6' d='M20 84C50 66 70 98 100 78S140 62 158 76'/%3E%3Cpath transform='translate(128 14) scale(0.9)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(104 34) scale(0.45)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3C/svg%3E");--dw:170px;--dh:96px;--dop:.38}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+5){--dec:url(../assets/images/f-branch.png);--dw:80px;--dh:110px;--dop:.2}
+html body :is(.card,.project-card,.sk-tile):nth-child(6n+6){--dec:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' fill='%23b57f8b' stroke='%23b57f8b' stroke-width='1.3'%3E%3Cpath d='M40 30H150M70 44H150M100 58H150M125 72H150'/%3E%3Cpath transform='translate(14 8) scale(0.9)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3Cpath transform='translate(40 52) scale(0.4)' d='M12 0q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3C/svg%3E");--dw:150px;--dh:84px;--dop:.38}
+html body .sk-panel{--dec:url(../assets/images/f-bunch.png);--dw:130px;--dh:125px;--dop:.16}
+html body button.sk-tile:nth-child(n){--dw:70px;--dh:52px}
+html body button.sk-tile:is(:nth-child(6n+3),:nth-child(6n+5)){--dw:56px;--dh:60px}
+
+/* v25: light mode — poems must be readable (dark text on light cards, light reading modal, light top bar) */
+html:not([data-theme="dark"]) body.site .topbar{background:var(--card)!important;border-bottom:1px solid var(--edge)!important}
+html:not([data-theme="dark"]) body.site .topbar :is(*,#currentLabel){color:var(--text)!important}
+html:not([data-theme="dark"]) body.site .topbar :is(button,.search-toggle,.theme-toggle,a){color:var(--rose)!important;border-color:var(--edge)!important}
+html:not([data-theme="dark"]) body.site .card :is(.preview,h3,.guest-title){color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;opacity:1!important}
+html:not([data-theme="dark"]) body.site .card :is(.num,.guest-by){color:var(--rose)!important}
+html:not([data-theme="dark"]) body.site .card .likerow button{color:var(--text)!important;background:transparent!important;border-color:var(--edge)!important}
+html:not([data-theme="dark"]) body.site dialog#modal{background:radial-gradient(90% 50% at 100% 0%,rgba(181,127,139,.18),transparent 70%),linear-gradient(170deg,#fbeeee,#f6e3e4)!important;color:var(--text)!important;box-shadow:0 0 0 4px rgba(140,90,102,.12),0 20px 60px rgba(90,44,58,.35)!important}
+html:not([data-theme="dark"]) body.site dialog#modal :is(.modal-body,#modalText,.stanza,p,div,span){color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
+html:not([data-theme="dark"]) body.site dialog#modal .modal-head h2{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
+html:not([data-theme="dark"]) body.site dialog#modal :is(.byline,#modalBy,#modalEyebrow){color:var(--rose)!important;-webkit-text-fill-color:var(--rose)!important}
+html:not([data-theme="dark"]) body.site dialog#modal .modal-head{border-bottom-color:var(--edge)!important}
+html:not([data-theme="dark"]) body.site dialog#modal .modal-bar{background:rgba(140,90,102,.08)!important;border-top-color:var(--edge)!important}
+html:not([data-theme="dark"]) body.site dialog#modal :is(.close,.modal-bar button){color:var(--rose)!important;border-color:var(--edge)!important;background:transparent!important}
+
+/* v26: reading modal must stay fixed to the screen (v21 made it position:relative -> page jumped to the top when a poem opened) */
+html body.site dialog#modal{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content}
+
+/* v27: less white space on Skills + Projects
+   - the ring panel was pushed down 150px (v24 made it position:relative, which applied its sticky "top:150px") */
+html body .sk-panel{position:sticky}
+@media(max-width:860px){html body .sk-panel{position:relative!important;top:auto!important}}
+/* tighter gaps between header, stats, chips, search and the first card */
+html body .skills-section,html body section.projects{padding-top:8px!important;padding-bottom:16px!important}
+html body .sk-head h2{margin-bottom:8px!important}
+html body section.projects>h2{margin-bottom:14px!important}
+html body .stat-row{padding-top:6px!important}
+html body .chip-row{margin-top:4px!important;margin-bottom:14px!important}
+html body .proj-tools{margin-bottom:10px!important}
+html body .proj-count{margin-bottom:10px!important}
+html body .sk-stage{gap:14px!important}
+html body .sk-hintline{margin-bottom:10px!important}
+
+/* v28: switching poem categories — no slide/fade of the old page; menu closes fast; cards appear without the long rise */
+html:has(body.site){scroll-behavior:auto!important}
+html body.site :is(.menu,.menu-overlay),html body.site :is(.menu,.menu-overlay).open{transition-duration:.12s,0s!important;transition-delay:0s!important}
+html body.site .card{animation-duration:.18s!important}
+@keyframes rise{from{opacity:0}to{opacity:1;transform:none}}
+
+/* v29: no layout jump while poems load (skeleton, then everything fades in) + smooth reading-modal open/close */
+html body.site:not(.picks-ready) :is(.feature-note,.about-layout){display:none!important}
+html body.site:not(.picks-ready) #featured::before{content:"";display:block;height:230px;border-radius:16px;border:1px solid var(--edge);border-left:3px solid var(--rose);background:linear-gradient(100deg,var(--card) 30%,rgba(181,127,139,.2) 50%,var(--card) 70%) 0 0/220% 100%;animation:fowShimmer 1.3s linear infinite}
+html body.site.picks-ready :is(.feature-note,.about-layout){animation:fowFade .4s ease both}
+@keyframes fowShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes fowFade{from{opacity:0}to{opacity:1}}
+@keyframes fowPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fowOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(14px) scale(.97)}}
+html body.site dialog#modal[open]{animation:fowPop .32s cubic-bezier(.2,.8,.2,1) both}
+html body.site dialog#modal[open]::backdrop{animation:fowFade .32s ease both}
+html body.site dialog#modal.closing{animation:fowOut .19s ease-in both}
+html body.site dialog#modal.closing::backdrop{animation:fowFade .19s ease-in reverse both}
+@media (prefers-reduced-motion:reduce){html body.site dialog#modal[open],html body.site dialog#modal.closing{animation:none}}
+
+/* v29: smooth transitions
+   1) poem modal: keeps the fowPop / fowOut animation above (a second transition-based system fought it, so it is not used)
+   2) switching between pages (Home / About / Skills / Projects / Poems): cross-fade, bottom nav stays put
+   3) switching poem views (home <-> category <-> search): soft fade-in */
+html body.site dialog#modal{will-change:opacity,transform}
+
+/* page-to-page: cross-document view transition (Chrome/Android), nav + logo stay still */
+@view-transition{navigation:auto}
+html body :is(.navbar,.bl-tabs){view-transition-name:bottomnav}
+::view-transition-group(root){animation-duration:.32s}
+::view-transition-old(root){animation:blVtOut .2s ease both}
+::view-transition-new(root){animation:blVtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes blVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes blVtIn{from{opacity:0;transform:translateY(10px)}}
+::view-transition-group(bottomnav){animation-duration:.2s}
+::view-transition-old(bottomnav){display:none}
+::view-transition-new(bottomnav){animation:none}
+
+/* poems: view switch fade */
+html body.site .view.active{animation:blViewIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes blViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html body.site dialog#modal,html body.site dialog#modal::backdrop{transition:none!important}
+  html body.site .view.active{animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* v30: light mode on Poems is really light (poems.css keeps dark --night-* values on body.site, so override them here) */
+html:not([data-theme="dark"]) body.site{--night-deep:var(--bg);--night-bar:var(--card);--night-surface:var(--card);--night-border:var(--edge);--night-text:var(--text);--night-text-soft:var(--soft);--night-soft:var(--soft);--night-accent:var(--rose);--night-accent-ink:#fff;--night-label:var(--rose);--grad-night:linear-gradient(135deg,var(--bg),var(--card));--grad-card:linear-gradient(150deg,var(--card),var(--card));--gold-ink:#fff}
+html:not([data-theme="dark"]) body.site :is(.about-panel,.feature-note,.menu,.sform,.sheet,.search-wrap input){background:var(--card)!important;border-color:var(--edge)!important;color:var(--text)!important}
+html:not([data-theme="dark"]) body.site :is(.about-panel,.feature-note) :is(h2,.quote,.script-line){color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;opacity:1!important}
+html:not([data-theme="dark"]) body.site :is(.about-panel,.feature-note) p:not(.script-line){color:var(--soft)!important;opacity:1!important}
+html:not([data-theme="dark"]) body.site :is(.about-panel,.feature-note) .eyebrow{color:var(--rose)!important}
+
+/* v31: no flowers, stars or lines on poem previews, the reading view, or skill boxes */
+html body.site .card::before,html body.site .card::after,html body.site .card .num::after,html body.site dialog#modal::before,html body.site dialog#modal::after,html body :is(.sk-tile,.sk-panel)::after{content:none!important;display:none!important}
+
+/* v32: stars and lines instead of flowers */
+html{--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' fill='%23b57f8b'%3E%3Cpath d='M62 10q2 16 16 19q-14 3-16 19q-2-16-16-19q14-3 16-19M30 70q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11M80 100q1 7 7 8q-6 1-7 8q-1-7-7-8q6-1 7-8'/%3E%3Cpath fill='none' stroke='%23b57f8b' d='M0 130C30 90 60 140 100 70'/%3E%3C/svg%3E");--lines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' fill='none' stroke='%23b57f8b' stroke-width='1.4'%3E%3Cpath d='M2 70C30 48 52 92 82 64S130 40 158 58M20 84C50 66 70 98 100 78S140 62 158 76'/%3E%3Cpath fill='%23b57f8b' stroke='none' d='M138 12q1 9 9 11q-8 2-9 11q-1-9-9-11q8-2 9-11'/%3E%3C/svg%3E")}
+html body div.about-hero::after,html body section.about-hero::after{background:var(--stars) center/contain no-repeat!important;opacity:.6!important}
+html body.site header.hero::after{content:none!important;display:none!important}
+html body .project-card:nth-child(odd){--dec:var(--stars);--dw:70px;--dh:98px;--dop:.4}
+html body .project-card:nth-child(even){--dec:var(--lines);--dw:150px;--dh:84px;--dop:.4}
+
+/* v33: unique art per box (drawn by script/decor.js) */
+html body [data-art]:not(.sk-panel){position:relative;overflow:hidden}
+html body [data-art]{isolation:isolate}
+html body [data-art][data-art][data-art]::after{content:""!important;display:block!important;position:absolute!important;inset:auto 0 0 auto!important;width:min(160px,70%)!important;height:100px!important;background:var(--art) right bottom/contain no-repeat!important;opacity:.34!important;z-index:-1!important;pointer-events:none!important;transform:none!important}
+html body div.about-hero::after,html body section.about-hero::after{content:none!important}
+
+/* v34: Home = arches, matching the window around the photo */
+html{--spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b57f8b'%3E%3Cpath d='M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z'/%3E%3C/svg%3E")}
+html body.bl-home :is(.p-card,.poem-wrapper){position:relative;isolation:isolate}
+html body.bl-home :is(.p-card,.poem-wrapper)::before{content:""!important;display:block!important;position:absolute!important;inset:10px!important;width:auto!important;height:auto!important;border:1px solid rgba(181,127,139,.55)!important;border-radius:999px 999px 10px 10px/170px 170px 10px 10px!important;background:none!important;opacity:1!important;transform:none!important;pointer-events:none;z-index:-1}
+html body.bl-home :is(.p-card,.poem-wrapper)::after{content:""!important;display:block!important;position:absolute!important;inset:2px auto auto 50%!important;width:18px!important;height:18px!important;margin-left:-9px;background:var(--spark) center/contain no-repeat!important;opacity:.9!important;transform:none!important}
+html body.bl-home .p-card{padding:44px 22px 30px!important;border-radius:999px 999px 18px 18px/180px 180px 18px 18px!important}
+html body.bl-home .poem-wrapper{max-width:520px;margin:0 auto!important;padding:96px 26px 36px!important;background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:999px 999px 18px 18px/180px 180px 18px 18px!important}
+
+/* v35: crescent moons + each Poems box (and the Home poem box) has its own colour and design */
+html{--moonsky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 70' fill='none' stroke='%23a96f7c' stroke-width='1.4'%3E%3Cpath fill='%23a96f7c' stroke='none' transform='translate(34 8) scale(2)' d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M16 12Q16 20 24 20Q16 20 16 28Q16 20 8 20Q16 20 16 12Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M28 47Q28 52 33 52Q28 52 28 57Q28 52 23 52Q28 52 28 47Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M82 58Q82 62 86 62Q82 62 82 66Q82 62 78 62Q82 62 82 58Z'/%3E%3C/svg%3E");--waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' fill='none' stroke='%23a96f7c' stroke-width='1.4' stroke-opacity='.4'%3E%3Cpath d='M0 30C50 0 90 60 150 30S250 0 300 30M0 45C50 15 90 75 150 45S250 15 300 45'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M250 5Q250 12 257 12Q250 12 250 19Q250 12 243 12Q250 12 250 5Z'/%3E%3C/svg%3E");--quill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' fill='none' stroke='%23a96f7c' stroke-width='1.4'%3E%3Cpath d='M88 6C50 14 26 48 24 90C58 82 84 50 88 6ZM82 14L12 114M36 74l22-6M46 58l24-8M58 40l18-8'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M20 23Q20 30 27 30Q20 30 20 37Q20 30 13 30Q20 30 20 23Z'/%3E%3C/svg%3E");--orbit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110' fill='none' stroke='%23a96f7c' stroke-width='1.4'%3E%3Cellipse cx='66' cy='60' rx='50' ry='18' transform='rotate(-24 66 60)'/%3E%3Cellipse cx='66' cy='60' rx='36' ry='36'/%3E%3Cpath fill='%23a96f7c' stroke='none' transform='translate(48 42) scale(1.6)' d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M108 9Q108 18 117 18Q108 18 108 27Q108 18 99 18Q108 18 108 9Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M18 90Q18 96 24 96Q18 96 18 102Q18 96 12 96Q18 96 18 90Z'/%3E%3C/svg%3E")}
+html body.site #view-home .feature-note{--a:#f9dfe4;--b:#fff6f7}
+html body.site #view-home .about-panel:nth-of-type(1){--a:#ece2f3;--b:#fbf8fd}
+html body.site #view-home .about-panel:nth-of-type(2){--a:#fbe5d8;--b:#fff8f3}
+html body.bl-home.bl-home .poem-wrapper{--a:#f3dce8;--b:#fff5f8}
+html[data-theme="dark"] body.site #view-home .feature-note{--a:#40262f;--b:#2a1c21}
+html[data-theme="dark"] body.site #view-home .about-panel:nth-of-type(1){--a:#332a42;--b:#231e2b}
+html[data-theme="dark"] body.site #view-home .about-panel:nth-of-type(2){--a:#422c26;--b:#2a1f1d}
+html[data-theme="dark"] body.bl-home.bl-home .poem-wrapper{--a:#3f2838;--b:#281c24}
+html body.site #view-home :is(.feature-note,.about-panel){position:relative!important;overflow:hidden;isolation:isolate}
+html body.site #view-home :is(.feature-note,.about-panel)::before,html body.site #view-home :is(.feature-note,.about-panel)::after{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;pointer-events:none;transform:none!important;border:0!important}
+html body.site #view-home .feature-note{background:linear-gradient(160deg,var(--a),var(--b))!important;border-radius:120px 18px 18px 18px!important;padding-top:56px!important}
+html body.site #view-home .feature-note::before{inset:10px 10px auto auto!important;width:90px!important;height:70px!important;background:var(--moonsky) center/contain no-repeat!important;opacity:.6!important}
+html body.site #view-home .feature-note::after{inset:auto 0 0 0!important;width:100%!important;height:56px!important;background:var(--waves) bottom/cover no-repeat!important;opacity:.4!important}
+html body.site #view-home .about-panel:nth-of-type(1){background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(169,111,124,.14) 31px 32px),linear-gradient(160deg,var(--a),var(--b))!important;border-radius:8px 56px 8px 8px!important;border-left:5px double var(--rose)!important}
+html body.site #view-home .about-panel:nth-of-type(1)::before{inset:8px 8px auto auto!important;width:62px!important;height:76px!important;background:var(--quill) center/contain no-repeat!important;opacity:.6!important}
+html body.site #view-home .about-panel:nth-of-type(1)::after{content:none!important;display:none!important}
+html body.site #view-home .about-panel:nth-of-type(2){background:linear-gradient(200deg,var(--a),var(--b))!important;border-radius:36px!important;border:1.5px dashed var(--rose)!important}
+html body.site #view-home .about-panel:nth-of-type(2)::before{inset:auto 6px 6px auto!important;width:130px!important;height:118px!important;background:var(--orbit) center/contain no-repeat!important;opacity:.45!important}
+html body.site #view-home .about-panel:nth-of-type(2)::after{content:none!important;display:none!important}
+
+/* Home: less plain */
+html body.bl-home.bl-home .poem-wrapper{background:var(--moonsky) right 26px top 70px/70px no-repeat,var(--waves) bottom/100% auto no-repeat,linear-gradient(170deg,var(--a),var(--b))!important}
+html body.bl-home.bl-home .p-card{background:var(--moonsky) left 24px top 50px/62px no-repeat,var(--waves) bottom/100% auto no-repeat,linear-gradient(170deg,var(--card),var(--bg))!important}
+html body.bl-home .about-hero::before{content:""!important;display:block!important;position:absolute!important;inset:14px auto auto 36%!important;width:84px!important;height:66px!important;background:var(--moonsky) center/contain no-repeat!important;opacity:.75!important;pointer-events:none}
+html body.bl-home :is(.demo-reel-section,.f-proj){background:var(--moonsky) right 8px top 4px/64px no-repeat,var(--waves) bottom/100% auto no-repeat!important;padding-bottom:44px!important}
+
+/* v36: framed, tinted boxes (8 frame shapes x 7 colours, plus a different drawing in each) */
+html body [data-frame][data-frame][data-frame]::before{content:""!important;display:block!important;position:absolute!important;inset:5px!important;width:auto!important;height:auto!important;border:1px solid color-mix(in srgb,var(--tint) 75%,var(--rose))!important;border-radius:inherit!important;background:none!important;opacity:.75!important;transform:none!important;pointer-events:none;z-index:-1}
+html body [data-frame="0"]{border-radius:60px 60px 14px 14px!important}
+html body [data-frame="1"]{border-radius:44px 10px!important}
+html body [data-frame="2"]{border-radius:26px!important}
+html body [data-frame="2"][data-frame][data-frame]::before{border-style:dashed!important}
+html body [data-frame="3"]{border-radius:8px 46px 8px 8px!important;border-left:5px double var(--rose)!important}
+html body [data-frame="4"]{border-radius:14px!important}
+html body [data-frame="4"][data-frame][data-frame]::before{border-width:3px!important;border-style:double!important}
+html body [data-frame="5"]{border-radius:10px 44px!important}
+html body [data-frame="6"]{border-radius:14px 14px 56px 56px!important}
+html body [data-frame="6"][data-frame][data-frame]::before{border-style:dotted!important;border-width:2px!important}
+html body [data-frame="7"]{border-radius:52px 14px 14px 14px!important}
+html body .project-card[data-frame]{padding-top:22px!important}
+html body .about-container>[data-frame]{padding-top:34px!important}
+html body.site dialog#modal[data-frame]::after{content:""!important;display:block!important;position:absolute!important;inset:auto 8px 66px auto!important;width:220px!important;height:138px!important;background:var(--art) right bottom/contain no-repeat!important;opacity:.45!important;z-index:-1!important;pointer-events:none}
+html body.site dialog#modal[data-frame] :is(.modal-head,.modal-bar){position:relative}
+
+/* fewer moons outside Poems: Home keeps only the one beside your name */
+html{--starsky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 70' fill='%23a96f7c'%3E%3Cpath d='M50 6Q50 22 66 22Q50 22 50 38Q50 22 34 22Q50 22 50 6ZM18 34Q18 44 28 44Q18 44 18 54Q18 44 8 44Q18 44 18 34ZM74 46Q74 53 81 53Q74 53 74 60Q74 53 67 53Q74 53 74 46Z'/%3E%3C/svg%3E")}
+html body.bl-home.bl-home .poem-wrapper{background:var(--starsky) right 26px top 70px/70px no-repeat,var(--waves) bottom/100% auto no-repeat,linear-gradient(170deg,var(--a),var(--b))!important}
+html body.bl-home.bl-home .p-card{background:var(--starsky) left 24px top 50px/62px no-repeat,var(--waves) bottom/100% auto no-repeat,linear-gradient(170deg,var(--card),var(--bg))!important}
+html body.bl-home :is(.demo-reel-section,.f-proj){background:var(--starsky) right 8px top 4px/64px no-repeat,var(--waves) bottom/100% auto no-repeat!important}
+
+/* v37: Home photo without flowers, lines around photos, line dividers, small hero moon */
+html body.bl-home.bl-home div.about-hero div.hero-visual img.bl-arch{aspect-ratio:3/4!important;object-fit:cover!important;object-position:top!important;width:100%!important;height:auto!important;padding:4px!important;border:1px solid var(--rose)!important;border-radius:999px 999px 14px 14px!important;box-sizing:border-box}
+html body.bl-home.bl-home div.about-hero div.hero-visual{padding:14px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 250' fill='none' stroke='%23a96f7c' stroke-width='1.3'%3E%3Cpath d='M14 236C-6 180 26 150 8 96S30 30 62 18M186 30C204 80 176 120 194 160S176 226 140 240M4 210C30 190 6 160 22 134'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M180 3Q180 14 191 14Q180 14 180 25Q180 14 169 14Q180 14 180 3Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M20 32Q20 40 28 40Q20 40 20 48Q20 40 12 40Q20 40 20 32Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M188 193Q188 200 195 200Q188 200 188 207Q188 200 181 200Q188 200 188 193Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M16 227Q16 232 21 232Q16 232 16 237Q16 232 11 232Q16 232 16 227Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html body section.about-hero img.bl-girl{border:1px solid var(--rose)!important;border-radius:14px!important;padding:4px!important;box-sizing:border-box;outline:1px dashed var(--rose);outline-offset:5px;box-shadow:10px 12px 0 -4px color-mix(in srgb,var(--rose) 30%,transparent),-10px -12px 0 -8px var(--rose)!important}
+html body hr.ruby-line{height:24px!important;border:0!important;width:min(260px,80%)!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' fill='none' stroke='%23a96f7c' stroke-width='1.3'%3E%3Cpath d='M0 12H96M144 12H240M20 18H80M160 18H220'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M120 2Q120 12 130 12Q120 12 120 22Q120 12 110 12Q120 12 120 2Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M104 8Q104 12 108 12Q104 12 104 16Q104 12 100 12Q104 12 104 8Z'/%3E%3Cpath fill='%23a96f7c' stroke='none' d='M136 8Q136 12 140 12Q136 12 136 16Q136 12 132 12Q136 12 136 8Z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+html body section.about-hero~hr.ruby-line{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' fill='none' stroke='%23a96f7c' stroke-width='1.3'%3E%3Cpath d='M0 12Q15 2 30 12T60 12T90 12T120 12T150 12T180 12T210 12T240 12'/%3E%3C/svg%3E")!important}
+html body.bl-home .about-hero::before{inset:19px 62px auto auto!important;width:36px!important;height:28px!important}
+
+/* poem cards + opened poem: no arcs; straight shapes, each with its own line design */
+html body .card[data-frame][data-frame],html body.site dialog#modal[data-frame]{border-radius:12px!important;border:1px solid var(--edge)!important}
+html body .card[data-frame][data-frame][data-frame]::before,html body.site dialog#modal[data-frame]::before{content:""!important;display:block!important;position:absolute!important;inset:7px!important;width:auto!important;height:auto!important;border:0!important;border-radius:4px!important;background:none!important;opacity:.7!important;transform:none!important;pointer-events:none;z-index:0!important}
+html body .card[data-frame="0"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="0"]::before{background:linear-gradient(var(--rose),var(--rose)) left top/22px 2px no-repeat,linear-gradient(var(--rose),var(--rose)) left top/2px 22px no-repeat,linear-gradient(var(--rose),var(--rose)) left bottom/22px 2px no-repeat,linear-gradient(var(--rose),var(--rose)) left bottom/2px 22px no-repeat,linear-gradient(var(--rose),var(--rose)) right top/22px 2px no-repeat,linear-gradient(var(--rose),var(--rose)) right top/2px 22px no-repeat,linear-gradient(var(--rose),var(--rose)) right bottom/22px 2px no-repeat,linear-gradient(var(--rose),var(--rose)) right bottom/2px 22px no-repeat!important}
+html body .card[data-frame="1"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="1"]::before{border-top:3px double var(--rose)!important;border-bottom:3px double var(--rose)!important;border-radius:0!important}
+html body .card[data-frame="2"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="2"]::before{border:1px dashed var(--rose)!important}
+html body .card[data-frame="3"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="3"]::before{inset:6px 12px 12px 6px!important;border:1px solid var(--rose)!important;box-shadow:6px 6px 0 -5px var(--rose)}
+html body .card[data-frame="4"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="4"]::before{background:repeating-linear-gradient(180deg,transparent 0 25px,color-mix(in srgb,var(--rose) 28%,transparent) 25px 26px)!important}
+html body .card[data-frame="5"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="5"]::before{border-left:2px dotted var(--rose)!important;border-right:2px dotted var(--rose)!important}
+html body .card[data-frame="6"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="6"]::before{inset:10px 8px 10px auto!important;width:9px!important;border-left:1px solid var(--rose)!important;border-right:1px solid var(--rose)!important;border-radius:0!important}
+html body .card[data-frame="7"][data-frame][data-frame]::before,html body.site dialog#modal[data-frame="7"]::before{background:repeating-linear-gradient(135deg,var(--rose) 0 1px,transparent 1px 8px) top right/54px 54px no-repeat,repeating-linear-gradient(135deg,var(--rose) 0 1px,transparent 1px 8px) bottom left/54px 54px no-repeat!important;opacity:.45!important}
+
+/* v38: vines on the Home photo, arch back on About, clearer About boxes, tidy divider */
+html body.bl-home.bl-home div.about-hero div.hero-visual{position:absolute!important;background:none!important;padding:14px!important}
+html body.bl-home.bl-home div.about-hero div.hero-visual::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:url(../assets/images/vine.svg) center/100% 100% no-repeat!important;pointer-events:none;opacity:1!important;transform:none!important}
+html body section.about-hero img.bl-girl.bl-girl{border-radius:999px 999px 14px 14px!important;outline:0!important;padding:4px!important;border:1px solid var(--rose)!important;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--rose)!important}
+html body section.about-hero~hr.ruby-line{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20' fill='none' stroke='%23a96f7c' stroke-width='1.6'%3E%3Cpath d='M20 10H100M140 10H220M120 3L127 10L120 17L113 10Z'/%3E%3C/svg%3E")!important}
+html body .about-container>div.education-card.education-card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' fill='none' stroke='%23a96f7c' stroke-width='1.6'%3E%3Cpath d='M6 30L50 10L94 30L50 50ZM24 40V58C38 72 62 72 76 58V40M88 33V58'/%3E%3Ccircle cx='88' cy='63' r='5'/%3E%3C/svg%3E") right 18px top 18px/78px no-repeat,linear-gradient(165deg,color-mix(in srgb,#b79ad8 32%,var(--card)),var(--card) 70%)!important;border:1px solid var(--rose)!important;border-top:8px solid var(--rose)!important;border-radius:14px!important}
+html body .education-card .edu-item{position:relative;margin-left:6px!important;padding-left:20px!important;border-left:2px solid var(--rose)!important}
+html body .education-card .edu-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--rose);box-sizing:border-box}
+html body .about-container>div.hobbies-card.hobbies-card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' fill='none' stroke='%23a96f7c' stroke-width='1.6'%3E%3Cpath d='M88 6C50 14 26 48 24 90C58 82 84 50 88 6ZM82 14L12 114M36 74l22-6M46 58l24-8M58 40l18-8'/%3E%3C/svg%3E") right 10px top 8px/66px no-repeat,repeating-linear-gradient(180deg,transparent 0 27px,color-mix(in srgb,var(--rose) 22%,transparent) 27px 28px),linear-gradient(165deg,color-mix(in srgb,#f0b695 36%,var(--card)),var(--card))!important;border:1px solid var(--rose)!important;border-left:8px double var(--rose)!important;border-radius:6px!important;padding-right:80px!important}
+html body .about-container>div.values-card.values-card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23a96f7c' stroke-width='1.6'%3E%3Ccircle cx='50' cy='50' r='40'/%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3Cpath d='M50 6L58 42L94 50L58 58L50 94L42 58L6 50L42 42ZM50 6V94M6 50H94'/%3E%3C/svg%3E") right 14px center/110px no-repeat,radial-gradient(circle at 85% 50%,color-mix(in srgb,#e7a9b8 55%,var(--card)),var(--card) 75%)!important;border:4px double var(--rose)!important;border-radius:14px!important}
+html body .project-card[data-frame][data-frame]{padding-top:54px!important;border:1.5px solid color-mix(in srgb,var(--tint) 60%,var(--rose))!important}
+html body .project-card[data-frame][data-frame][data-frame]::before{top:48px!important}
+html body .project-card[data-art][data-art][data-art]::after{opacity:.6!important}
+html body .education-card .edu-item{border-radius:0!important}
+html body .about-container>div.values-card.values-card.values-card{background-position:right 6px top 14px,center!important;background-size:72px,auto!important}

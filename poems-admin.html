@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin — Shaina’s Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/poems.css?v=25">
+    <script src="script/poems.js?v=23"></script>
+    <script src="script/projects.js?v=4" defer></script>
+    <script src="script/admin-projects.js?v=6"></script>
+    <script src="script/dialog.js?v=2"></script>
+    <script src="script/history.js?v=1"></script>
+    <script src="script/content.js?v=9"></script>
+    <script src="script/admin-pages.js?v=7"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/blossom.css?v=39">
+<link rel="stylesheet" href="style/studio.css?v=10">
+</head>
+
+<body class="admin">
+    <button id="themeBtn" type="button">☾ Dark</button>
+    <header>
+        
+        <h1 class="brand">Shaina’s Studio</h1>
+        <p>Update your poems and projects here · <a href="poems.html" style="color:inherit">View poems page</a> · <a href="index.html" style="color:inherit">Portfolio</a></p>
+    </header>
+
+    <div id="login" class="box">
+        <input id="email" type="email" placeholder="Email" autocomplete="username">
+        <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+        <button id="loginBtn">Log in</button>
+        <small id="loginNote"></small>
+    </div>
+
+    <div id="app" hidden>
+        <nav class="tabs" id="tabs"></nav>
+
+        <section data-tab="stats">
+            <div class="box">
+                <b>Visitors</b>
+                <div class="tiles">
+                    <div class="tile">
+                        <div class="big" id="vTotal">0</div>
+                        <small>Total visits</small>
+                    </div>
+                    <div class="tile">
+                        <div class="big" id="vToday">0</div>
+                        <small>Today</small>
+                    </div>
+                    <div class="tile">
+                        <div class="big" id="vWeek">0</div>
+                        <small>Last 7 days</small>
+                    </div>
+                </div>
+                <small>One visit = one device per day.</small>
+            </div>
+            <div class="box">
+                <b>Overall</b>
+                <div class="tiles">
+                    <div class="tile">
+                        <div class="big" id="oHearts">0</div>
+                        <small>Total hearts</small>
+                    </div>
+                    <div class="tile">
+                        <div class="big" id="oComments">0</div>
+                        <small>Comments</small>
+                    </div>
+                    <div class="tile">
+                        <div class="big" id="oPoems">0</div>
+                        <small>Poems</small>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <b>Most read</b>
+                <div id="topViews"></div>
+            </div>
+            <div class="box">
+                <b>Most hearted</b>
+                <div id="topLikes"></div>
+            </div>
+        </section>
+
+        <section data-tab="projects" hidden>
+            <div class="box">
+                <b>Add project</b>
+                <input id="p_title" placeholder="Project title">
+                <input id="p_tag" placeholder="Label, e.g. Personal Project">
+                <input id="p_link" placeholder="Link (https://…)">
+                <input id="p_link_label" placeholder="Button text, e.g. Play Game">
+                <input id="p_link2" placeholder="Second link (optional)">
+                <input id="p_link2_label" placeholder="Second button text">
+                <textarea id="p_description" placeholder="Description"></textarea>
+                <small>Cover design (if there is no picture)</small>
+                <select id="p_design"><option value="">Auto</option></select>
+                <small>Picture (optional)</small>
+                <input id="p_img" type="file" accept="image/*">
+                <button id="p_save">Add project</button>
+                <button id="p_cancel" class="ghost" hidden>Cancel edit</button>
+                <div id="p_msg"></div>
+            </div>
+            <div class="box"><b>Added projects</b><div id="p_list"></div></div>
+        </section>
+
+        <section data-tab="pages" hidden>
+            <div class="box">
+                <b>Edit on the page itself</b>
+                <p><a class="pg-link" href="index.html#edit">Edit Home page</a></p>
+                <p><a class="pg-link" href="about.html#edit">Edit About page</a></p>
+                <p><a class="pg-link" href="skill.html#edit">Edit Skills page</a></p>
+                <p><a class="pg-link" href="projects.html#edit">Edit Projects page</a></p>
+                <p><a class="pg-link" href="poems.html#edit">Edit Poems page</a></p>
+            </div>
+        </section>
+
+        <section data-tab="skills" hidden>
+            <div class="box">
+                <b>Add skill</b>
+                <input id="s_name" placeholder="Skill name">
+                <input id="s_pct" type="number" min="0" max="100" placeholder="Level (0 to 100)">
+                <select id="s_cat"><option value="0">Development</option><option value="1">Data &amp; Tools</option><option value="2">Infrastructure</option><option value="3">Soft Skills</option></select>
+                <button id="s_save">Add skill</button>
+                <div id="s_msg"></div>
+            </div>
+            <div class="box"><b>Added skills</b><div id="s_list"></div></div>
+        </section>
+
+        <section data-tab="history" hidden>
+            <div class="box"><b>History</b><div id="pg_history"></div></div>
+        </section>
+
+        <section data-tab="comments" hidden>
+            <div class="box">
+                <b>Comments</b>
+                <div id="cmAdmin"></div>
+            </div>
+        </section>
+
+        <section data-tab="write" hidden>
+            <div class="box">
+                <b id="formTitle">New poem</b>
+                <input id="title" placeholder="Title (optional)">
+                <input id="author" value="Shaina" placeholder="Author">
+                <textarea id="text" placeholder="Paste the whole poem here (Enter = new line, blank line = new stanza)"></textarea>
+                <select id="cat"></select>
+                <small>Picture (optional)</small>
+                <input id="img" type="file" accept="image/*">
+                <div id="imgCur"></div>
+                <small>Music (optional, mp3 up to 20 MB)</small>
+                <input id="mus" type="file" accept="audio/*">
+                <div id="musCur"></div>
+                <small id="hint"></small>
+                <button id="save">Save poem</button>
+                <button id="cancelEdit" class="ghost" hidden>Cancel edit</button>
+                <div id="msg"></div>
+            </div>
+        </section>
+
+        <section data-tab="subs" hidden>
+            <div class="box">
+                <b>Waiting for approval</b>
+                <div id="subList"></div>
+            </div>
+        </section>
+
+        <section data-tab="poems" hidden>
+            <div class="box">
+                <b>All poems</b>
+                <input id="q" placeholder="Search by number or title">
+                <div id="list"></div>
+                <button id="more" class="ghost" hidden>Show more</button>
+            </div>
+        </section>
+
+        <section data-tab="import" hidden>
+            <div class="box">
+                <b>Import poems</b>
+                <br>
+                <small>Choose a .json file (like poems-import.json). Poems already in the database (same title) are skipped, and new ones get the next free number automatically.</small>
+                <input id="file" type="file" accept=".json">
+                <button id="imp">Import file</button>
+                <div id="impmsg"></div>
+            </div>
+        </section>
+
+        <button id="logout">Log out</button>
+    </div>
+</body>
+
+</html>
